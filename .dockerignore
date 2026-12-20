@@ -9,7 +9,7 @@ __pycache__/
 .vscode/
 .idea/
 
-# Training data and experiments are not needed by the API
+# Training data and experiments
 data/
 notebooks/
 mlruns/
