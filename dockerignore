@@ -1,0 +1,12 @@
+**
+!requirements-docker.txt
+!app/
+!app/__init__.py
+!app/main.py
+!src/
+!src/__init__.py
+!src/features.py
+!frontend/
+!frontend/**
+!models/
+!models/house_price_model.pkl

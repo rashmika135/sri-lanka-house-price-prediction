@@ -1,26 +1,32 @@
-
 # Virtual environments
 venv/
 .venv/
+.venv313/
 
 # Python cache
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Datasets
-data/
+/data/*
+!/data/test_data.csv
 
 # Trained models
-models/*.pkl
+/models/*.pkl
+!/models/house_price_model.pkl
 
 # MLflow files
 mlruns/
+mlartifacts/
 mlflow.db
+mlflow.db-*
 
 # Generated evaluation reports
 reports/
