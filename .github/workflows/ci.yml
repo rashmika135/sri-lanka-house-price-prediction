@@ -46,8 +46,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Tag and push Docker image
+      - name: Tag and push Docker images
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          IMAGE: ghcr.io/rashmika135/sri-lanka-house-price-prediction
+          SHA: ${{ github.sha }}
         run: |
-          docker tag sri-lanka-house-price:ci ghcr.io/rashmika135/sri-lanka-house-price-prediction:latest
-          docker push ghcr.io/rashmika135/sri-lanka-house-price-prediction:latest
+          docker tag sri-lanka-house-price:ci $IMAGE:latest
+          docker tag sri-lanka-house-price:ci $IMAGE:sha-$SHA
+
+          docker push $IMAGE:latest
+          docker push $IMAGE:sha-$SHA
